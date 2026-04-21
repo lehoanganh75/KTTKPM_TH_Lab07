@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "Movie Service API",
+    "_postman_id": "12345678-1234-1234-1234-123456789012",
+    "description": "API collection for Movie Service microservice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Movies",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://172.16.35.155:8082/movies",
+          "protocol": "http",
+          "host": ["172.16.35.155"],
+          "port": "8082",
+          "path": ["movies"]
+        }
+      }
+    },
+    {
+      "name": "Get Movie by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://172.16.35.155:8082/movies/{{movieId}}",
+          "protocol": "http",
+          "host": ["172.16.35.155"],
+          "port": "8082",
+          "path": ["movies", "{{movieId}}"]
+        }
+      },
+      "variable": [
+        {
+          "key": "movieId",
+          "value": "1",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Create Movie",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"New Movie\",\n  \"description\": \"A great movie\",\n  \"durationMinutes\": 120,\n  \"genre\": \"Action\",\n  \"releaseDate\": \"2023-01-01\",\n  \"director\": \"Director Name\",\n  \"actors\": \"Actor1, Actor2\",\n  \"price\": 19.99,\n  \"rating\": 8.5,\n  \"posterUrl\": \"https://example.com/poster.jpg\"\n}"
+        },
+        "url": {
+          "raw": "http://172.16.35.155:8082/movies",
+          "protocol": "http",
+          "host": ["172.16.35.155"],
+          "port": "8082",
+          "path": ["movies"]
+        }
+      }
+    },
+    {
+      "name": "Update Movie",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Movie\",\n  \"description\": \"Updated description\",\n  \"durationMinutes\": 130,\n  \"genre\": \"Drama\",\n  \"releaseDate\": \"2023-02-01\",\n  \"director\": \"Updated Director\",\n  \"actors\": \"Updated Actor1, Updated Actor2\",\n  \"price\": 21.99,\n  \"rating\": 9.0,\n  \"posterUrl\": \"https://example.com/updated-poster.jpg\"\n}"
+        },
+        "url": {
+          "raw": "http://172.16.35.155:8082/movies/{{movieId}}",
+          "protocol": "http",
+          "host": ["172.16.35.155"],
+          "port": "8082",
+          "path": ["movies", "{{movieId}}"]
+        }
+      },
+      "variable": [
+        {
+          "key": "movieId",
+          "value": "1",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Delete Movie",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://172.16.35.155:8082/movies/{{movieId}}",
+          "protocol": "http",
+          "host": ["172.16.35.155"],
+          "port": "8082",
+          "path": ["movies", "{{movieId}}"]
+        }
+      },
+      "variable": [
+        {
+          "key": "movieId",
+          "value": "1",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://172.16.35.155:8082",
+      "type": "string"
+    }
+  ]
+}
+
