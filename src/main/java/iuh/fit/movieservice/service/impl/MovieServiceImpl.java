@@ -2,7 +2,7 @@ package iuh.fit.movieservice.service.impl;
 
 import iuh.fit.movieservice.model.Movie;
 import iuh.fit.movieservice.repository.MovieRepository;
-import iuh.fit.movieservice.service.MovieKafkaProducer;
+import iuh.fit.movieservice.service.MovieService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,9 +15,6 @@ public class MovieServiceImpl implements MovieService {
     @Autowired
     private MovieRepository movieRepository;
 
-    @Autowired
-    private MovieKafkaProducer movieKafkaProducer;
-
     @Override
     public List<Movie> getAllMovies() {
         return movieRepository.findAll();
@@ -25,9 +22,7 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     public Movie createMovie(Movie movie) {
-        Movie savedMovie = movieRepository.save(movie);
-        movieKafkaProducer.sendMovieEvent("MOVIE_CREATED", savedMovie);
-        return savedMovie;
+        return movieRepository.save(movie);
     }
 
     @Override
@@ -38,16 +33,11 @@ public class MovieServiceImpl implements MovieService {
     @Override
     public Movie updateMovie(Long id, Movie movie) {
         movie.setId(id);
-        Movie updatedMovie = movieRepository.save(movie);
-        movieKafkaProducer.sendMovieEvent("MOVIE_UPDATED", updatedMovie);
-        return updatedMovie;
+        return movieRepository.save(movie);
     }
 
     @Override
     public void deleteMovie(Long id) {
         movieRepository.deleteById(id);
-        Movie deletedMovie = new Movie();
-        deletedMovie.setId(id);
-        movieKafkaProducer.sendMovieEvent("MOVIE_DELETED", deletedMovie);
     }
 }

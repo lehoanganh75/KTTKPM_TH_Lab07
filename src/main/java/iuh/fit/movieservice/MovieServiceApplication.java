@@ -1,9 +1,9 @@
 package iuh.fit.movieservice;
 
-import org.springframework.kafka.annotation.EnableKafka;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-@EnableKafka
 public class MovieServiceApplication {
 
 public static void main(String[] args) {
